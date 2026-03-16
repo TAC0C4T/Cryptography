@@ -4,15 +4,16 @@ import string
 def letter_frequencies(text: str) -> list[float]:
     counts = [0] * 26
     offset = 97
-    text = text.lower().strip()
+    text = text.lower().replace(" ", "")
     for char in text:
         num = ord(char) - offset
-        counts[num] += 1
+        if 0 <= num < 26:
+            counts[num] += 1
     frequencies = [count / len(text) for count in counts]
     return frequencies
 
 def ngrams(text: str, n: int) -> dict[tuple[str, ...], float]:
-    text = text.lower().strip()
+    text = text.lower().replace(" ", "")
     ngram_counts: dict[tuple[str, ...], int] = {}
     for idx in range(len(text) - n + 1):
         ngram = tuple(text[idx : idx + n])
@@ -28,12 +29,21 @@ def ngrams(text: str, n: int) -> dict[tuple[str, ...], float]:
 
 
 if __name__ == "__main__":
-    text = "fdsaafdsaf"
+    text = "OTG WRV RHU GXO XUQ UEK VYO TSE NYU NSI YSH MHB BUR ZTR CCD DAKMHC ALI OJZ UOT JYC KFN KIO THO GWK Z"
     frequencies = letter_frequencies(text)
     alphabet = string.ascii_lowercase
-    for i, freq in enumerate(frequencies):
-        print(f"{alphabet[i]}: {freq}")
+    sorted_letters = sorted(
+        zip(alphabet, frequencies), key=lambda item: item[1], reverse=True
+    )
+    for letter, freq in sorted_letters:
+        print(f"{letter}: {freq}")
+    
+    text_ngrams = ngrams(text, 2)
+    sorted_ngrams = sorted(text_ngrams.items(), key=lambda item: item[1], reverse=True)
+    for ngram, freq in sorted_ngrams:
+        print(f"N-gram {ngram}: {freq}")
     
     text_ngrams = ngrams(text, 3)
-    for ngram, freq in text_ngrams.items():
+    sorted_ngrams = sorted(text_ngrams.items(), key=lambda item: item[1], reverse=True)
+    for ngram, freq in sorted_ngrams:
         print(f"N-gram {ngram}: {freq}")
