@@ -29,7 +29,7 @@ def ngrams(text: str, n: int) -> dict[tuple[str, ...], float]:
 
 
 if __name__ == "__main__":
-    text = "OTG WRV RHU GXO XUQ UEK VYO TSE NYU NSI YSH MHB BUR ZTR CCD DAKMHC ALI OJZ UOT JYC KFN KIO THO GWK Z"
+    text = "AVA CAC AVR ZEY HRA KFF PJD ADP FBA VYC RUE OYY MGO ZVO XKV ECJ MIG GPB FLN TVE WAH BWQ OEG KLG ZUM GOZ QAX KLD FCJ QFR OID SIJ EIV EVA WWV AAV ZVD TUL PJA VZV DTH YWI RGR BIG LDV EAV WQG UQJ FFS EMI WPF MQO AVB HXX HBE CVL AVF FCM QQP JHU RJY CPU EYO UHV RZQ CPM AMZ IOZ ECO UDA DPC KXO FEA VAO UQC MDH MGO ZPW TEE ZFB KOH VRT JPJ D"
     frequencies = letter_frequencies(text)
     alphabet = string.ascii_lowercase
     sorted_letters = sorted(
